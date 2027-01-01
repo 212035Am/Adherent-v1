@@ -18,6 +18,8 @@
 #annuaire2027 .choix:hover{background:#eef6f0}
 #annuaire2027 .fiche{display:none;margin-top:18px;border:1px solid #d8e1dc;border-radius:10px;overflow:hidden}
 #annuaire2027 .fiche h3{margin:0;background:#edf5ef;padding:14px 16px;color:#174d36;font-size:20px}
+#annuaire2027 .action-questionnaire{display:block;width:calc(100% - 32px);margin:16px auto;padding:13px 16px;border:0;border-radius:8px;background:#0879d1;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+#annuaire2027 .action-questionnaire:hover{background:#0565b3}
 #annuaire2027 .infos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:8px 16px}
 #annuaire2027 .champ{padding:11px 5px;border-bottom:1px solid #edf1ee;overflow-wrap:anywhere}
 #annuaire2027 .champ b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:#65736b;margin-bottom:3px}
@@ -77,6 +79,24 @@ function afficherFiche(m){
     else span.textContent=val || 'Non renseigné';
     div.appendChild(b);div.appendChild(span);infos.appendChild(div);
   });
+  // Bouton de transmission du nom et du prénom vers la page Kalisport parente
+  let bouton = document.getElementById('ouvrirQuestionnaireMembre');
+  if (!bouton) {
+    bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.id = 'ouvrirQuestionnaireMembre';
+    bouton.className = 'action-questionnaire';
+    bouton.textContent = '📝 REMPLIR MON QUESTIONNAIRE';
+    fiche.appendChild(bouton);
+  }
+  bouton.onclick = function () {
+    window.parent.postMessage({
+      type: 'PREPARER_QUESTIONNAIRE_ADHERENT',
+      nom: m.nom,
+      prenom: m.prenom
+    }, '*');
+    message.textContent = 'Nom et prénom transmis à la page du questionnaire.';
+  };
   fiche.style.display='block'; message.textContent='';
 }
 champ.addEventListener('input',()=>{
