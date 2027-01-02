@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification des profils 2027</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px; font-family: Arial, Helvetica, sans-serif; color: #333; line-height: 1.5; }
+#verification-profils-2027 { max-width: 1200px; margin: auto; }
+h2 { text-align: center; color: #1769aa; margin: 15px 0; }
+.total { background: #eaf3fb; padding: 12px; border-radius: 6px; margin: 15px 0; text-align: center; font-weight: bold; }
+.recherche { display: block; width: 100%; padding: 13px; border: 2px solid #1769aa; border-radius: 7px; font-size: 16px; margin: 15px 0 8px; }
+.resultat { color: #1769aa; font-size: 14px; font-weight: bold; margin: 8px 0 12px; }
+.table-container { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #1769aa; color: white; padding: 11px; border: 1px solid #ddd; text-align: left; white-space: nowrap; }
+td { border: 1px solid #ddd; padding: 9px; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f2f6fa; }
+.oui { color: #16803c; font-weight: bold; }
+.non { color: #d62828; font-weight: bold; }
+.commentaire { min-width: 280px; }
+.vider { display: block; margin: 8px 0 15px auto; padding: 8px 14px; background: #1769aa; color: white; border: 0; border-radius: 5px; cursor: pointer; font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="verification-profils-2027">
+<h2>📋 VÉRIFICATION DES PROFILS 2027</h2>
+<div class="total">26 ADHÉRENTS – DOUBLONS SUPPRIMÉS</div>
+<input autocomplete="off" class="recherche" id="recherche-adherent" placeholder="🔎 Rechercher un nom, prénom..." type="search">
+<div class="resultat" id="nombre-resultats">26 adhérents affichés</div>
+<button class="vider" id="effacer-recherche" type="button">✖ Effacer la recherche</button>
+<div class="table-container">
+<table id="table-adherents">
+<thead><tr><th>Date réponse</th><th>Traitée</th><th>Note interne</th><th>Nom</th><th>Prénom</th><th>Êtes-vous d’accord ?</th><th>Explication si Non</th></tr></thead>
+<tbody>
+<tr><td>02/01/2027 12:19</td><td>Non</td><td>&nbsp;</td><td>GALLARD</td><td>Jean-Jacques</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>02/01/2027 09:33</td><td>Oui</td><td>&nbsp;</td><td>FAVREAU</td><td>Jacky</td><td class="non">Non</td><td class="commentaire">Mon adresse mail est erronée. il manque un point entre mon prénom et mon nom. Mon adresse correcte est : jacky.favreau64@gmail.com</td></tr><tr><td>02/01/2027 08:57</td><td>Oui</td><td>&nbsp;</td><td>BOURELIE</td><td>jean-claude</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>02/01/2027 08:55</td><td>Oui</td><td>&nbsp;</td><td>BOURELIE</td><td>jacqueline</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 23:06</td><td>Oui</td><td>&nbsp;</td><td>GEFFROY</td><td>Jacky</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 23:03</td><td>Oui</td><td>&nbsp;</td><td>GIRAUDET</td><td>Catherine</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 22:40</td><td>Oui</td><td>&nbsp;</td><td>PY</td><td>Jean Paul</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 16:30</td><td>Oui</td><td>&nbsp;</td><td>DA-SILVA YVAZ</td><td>Joao Antonio</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 13:29</td><td>Oui</td><td>&nbsp;</td><td>REY</td><td>Patrice</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 13:29</td><td>Oui</td><td>&nbsp;</td><td>LANDREAU</td><td>Norbert</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 12:56</td><td>Oui</td><td>&nbsp;</td><td>VASQUEZ</td><td>Didier</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 12:53</td><td>Oui</td><td>&nbsp;</td><td>DA-SILVA YVAZ</td><td>Nathalie</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 11:46</td><td>Oui</td><td>&nbsp;</td><td>DUSSART</td><td>Ghislaine</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 11:45</td><td>Oui</td><td>&nbsp;</td><td>DUSSART</td><td>Lionel</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 11:18</td><td>Oui</td><td>&nbsp;</td><td>PELE</td><td>Dominique</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 11:05</td><td>Oui</td><td>&nbsp;</td><td>BRIERE</td><td>Chantal</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:39</td><td>Oui</td><td>&nbsp;</td><td>GINOUVES</td><td>Murielle</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:37</td><td>Oui</td><td>&nbsp;</td><td>GINOUVES</td><td>Jean-Marc</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:36</td><td>Oui</td><td>&nbsp;</td><td>JANNEL</td><td>Pascal</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:21</td><td>Oui</td><td>&nbsp;</td><td>DELVALET</td><td>Muriel</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:13</td><td>Oui</td><td>&nbsp;</td><td>PENISSON</td><td>Jean-François</td><td class="non">Non</td><td class="commentaire">Bonjour, J&#x27;ai fait une demande de licence (première licence) mais je n&#x27;arrive pas à créer un compte, on me répond que l&#x27;on ne reconnaît pas mon adresse email.</td></tr><tr><td>01/01/2027 10:10</td><td>Oui</td><td>&nbsp;</td><td>BERNIER</td><td>Raymonde</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:07</td><td>Oui</td><td>&nbsp;</td><td>MASSON</td><td>Patrick</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 09:49</td><td>Oui</td><td>&nbsp;</td><td>FRONT</td><td>Sylviane</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 09:24</td><td>Oui</td><td>&nbsp;</td><td>MESTRE</td><td>Sylvie</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>31/12/2026 18:32</td><td>Oui</td><td>&nbsp;</td><td>MESTRE</td><td>alain</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr>
+</tbody>
+</table>
+</div>
+<div class="total">BILAN DES RÉPONSES<br><br>26 ADHÉRENTS<br>24 OUI – 2 NON</div>
+</div>
+<script>
+(function() {
+ const zone = document.getElementById('verification-profils-2027');
+ const champ = zone.querySelector('#recherche-adherent');
+ const lignes = zone.querySelectorAll('#table-adherents tbody tr');
+ const compteur = zone.querySelector('#nombre-resultats');
+ function normaliser(texte) {
+   return texte.toLocaleLowerCase('fr-FR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+ }
+ function rechercherAdherent() {
+   const recherche = normaliser(champ.value);
+   let totalVisible = 0;
+   lignes.forEach(function(ligne) {
+     const visible = normaliser(ligne.textContent).includes(recherche);
+     ligne.style.display = visible ? '' : 'none';
+     if (visible) totalVisible++;
+   });
+   compteur.textContent = totalVisible + (totalVisible > 1 ? ' adhérents affichés' : ' adhérent affiché');
+ }
+ champ.addEventListener('input', rechercherAdherent);
+ zone.querySelector('#effacer-recherche').addEventListener('click', function() {
+   champ.value = '';
+   rechercherAdherent();
+ });
+})();
+</script>
+</body>
+</html>
