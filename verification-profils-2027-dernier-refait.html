@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification des profils 2027 – Pétanque Soullandaise</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:14px; background:#f5f7fa; color:#30343b; font-family:Arial,Helvetica,sans-serif; line-height:1.5; }
+#verification-profils-2027 { max-width:1250px; margin:0 auto; padding:16px; background:#fff; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,.07); }
+h2 { text-align:center; color:#1769aa; margin:8px 0 18px; font-size:clamp(20px,3vw,27px); }
+.bilan { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:16px 0; }
+.stat { background:#eaf3fb; border-radius:8px; padding:12px; text-align:center; }
+.stat strong { display:block; color:#1769aa; font-size:25px; }
+.stat span { font-size:13px; font-weight:600; }
+.stat.non strong { color:#d62828; }
+.recherche { display:block; width:100%; padding:13px; border:2px solid #1769aa; border-radius:8px; font-size:16px; margin:16px 0 8px; }
+.recherche:focus { outline:2px solid #b8d8f2; outline-offset:1px; }
+.resultat { color:#1769aa; font-size:14px; font-weight:bold; margin:8px 0; }
+.actions { display:flex; justify-content:flex-end; margin:10px 0; }
+.vider { padding:9px 14px; background:#1769aa; color:#fff; border:0; border-radius:6px; cursor:pointer; font-size:14px; }
+.table-container { width:100%; overflow-x:auto; border:1px solid #d9e0e7; border-radius:8px; }
+table { width:100%; border-collapse:collapse; font-size:13px; min-width:850px; }
+th { background:#1769aa; color:#fff; padding:11px; border:1px solid #d9e0e7; text-align:left; white-space:nowrap; }
+td { border:1px solid #d9e0e7; padding:9px; vertical-align:top; }
+tbody tr:nth-child(even) { background:#f2f6fa; }
+tbody tr:hover { background:#eaf3fb; }
+.oui { color:#16803c; font-weight:bold; }
+.non { color:#d62828; font-weight:bold; }
+.commentaire { min-width:280px; overflow-wrap:anywhere; }
+.pied { margin-top:16px; padding:14px; background:#eaf3fb; border-radius:8px; text-align:center; font-weight:bold; }
+@media(max-width:600px) {
+ body { padding:6px; }
+ #verification-profils-2027 { padding:10px; }
+ .bilan { gap:6px; }
+ .stat { padding:9px 4px; }
+ .stat strong { font-size:21px; }
+ .stat span { font-size:11px; }
+}
+</style>
+</head>
+<body>
+<div id="verification-profils-2027">
+<h2>📋 VÉRIFICATION DES PROFILS 2027</h2>
+
+<div class="bilan">
+  <div class="stat"><strong>26</strong><span>ADHÉRENTS</span></div>
+  <div class="stat"><strong>23</strong><span>RÉPONSES OUI</span></div>
+  <div class="stat non"><strong>3</strong><span>RÉPONSES NON</span></div>
+</div>
+
+<input autocomplete="off" class="recherche" id="recherche-adherent" type="search"
+ placeholder="🔎 Rechercher un nom, un prénom ou un commentaire..." aria-label="Rechercher un adhérent">
+<div class="resultat" id="nombre-resultats" aria-live="polite">26 adhérents affichés</div>
+<div class="actions">
+  <button class="vider" id="effacer-recherche" type="button">✖ Effacer la recherche</button>
+</div>
+
+<div class="table-container">
+<table id="table-adherents">
+<thead>
+<tr>
+<th>Date réponse</th><th>Traitée</th><th>Note interne</th><th>Nom</th><th>Prénom</th><th>Êtes-vous d’accord ?</th><th>Explication si Non</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>02/01/2027 12:19</td><td>Non</td><td>&nbsp;</td><td>GALLARD</td><td>Jean-Jacques</td><td class="non">Non</td><td class="commentaire">Nom à modifier sur base</td></tr><tr><td>02/01/2027 09:33</td><td>Oui</td><td>&nbsp;</td><td>FAVREAU</td><td>Jacky</td><td class="non">Non</td><td class="commentaire">Mon adresse mail est erronée. il manque un point entre mon prénom et mon nom. Mon adresse correcte est : jacky.favreau64@gmail.com</td></tr><tr><td>02/01/2027 08:57</td><td>Oui</td><td>&nbsp;</td><td>BOURELIE</td><td>jean-claude</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>02/01/2027 08:55</td><td>Oui</td><td>&nbsp;</td><td>BOURELIE</td><td>jacqueline</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 23:06</td><td>Oui</td><td>&nbsp;</td><td>GEFFROY</td><td>Jacky</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 23:03</td><td>Oui</td><td>&nbsp;</td><td>GIRAUDET</td><td>Catherine</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 22:40</td><td>Oui</td><td>&nbsp;</td><td>PY</td><td>Jean Paul</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 16:30</td><td>Oui</td><td>&nbsp;</td><td>DA-SILVA YVAZ</td><td>Joao Antonio</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 13:29</td><td>Oui</td><td>&nbsp;</td><td>REY</td><td>Patrice</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 13:29</td><td>Oui</td><td>&nbsp;</td><td>LANDREAU</td><td>Norbert</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 12:56</td><td>Oui</td><td>&nbsp;</td><td>VASQUEZ</td><td>Didier</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 12:53</td><td>Oui</td><td>&nbsp;</td><td>DA-SILVA YVAZ</td><td>Nathalie</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 11:46</td><td>Oui</td><td>&nbsp;</td><td>DUSSART</td><td>Ghislaine</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 11:45</td><td>Oui</td><td>&nbsp;</td><td>DUSSART</td><td>Lionel</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 11:18</td><td>Oui</td><td>&nbsp;</td><td>PELE</td><td>Dominique</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 11:05</td><td>Oui</td><td>&nbsp;</td><td>BRIERE</td><td>Chantal</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:39</td><td>Oui</td><td>&nbsp;</td><td>GINOUVES</td><td>Murielle</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:37</td><td>Oui</td><td>&nbsp;</td><td>GINOUVES</td><td>Jean-Marc</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:36</td><td>Oui</td><td>&nbsp;</td><td>JANNEL</td><td>Pascal</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:21</td><td>Oui</td><td>&nbsp;</td><td>DELVALET</td><td>Muriel</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:13</td><td>Oui</td><td>&nbsp;</td><td>PENISSON</td><td>Jean-François</td><td class="non">Non</td><td class="commentaire">Bonjour, J&#x27;ai fait une demande de licence (première licence) mais je n&#x27;arrive pas à créer un compte, on me répond que l&#x27;on ne reconnaît pas mon adresse email.</td></tr><tr><td>01/01/2027 10:10</td><td>Oui</td><td>&nbsp;</td><td>BERNIER</td><td>Raymonde</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 10:07</td><td>Oui</td><td>&nbsp;</td><td>MASSON</td><td>Patrick</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 09:49</td><td>Oui</td><td>&nbsp;</td><td>FRONT</td><td>Sylviane</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>01/01/2027 09:24</td><td>Oui</td><td>&nbsp;</td><td>MESTRE</td><td>Sylvie</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr><tr><td>31/12/2026 18:32</td><td>Oui</td><td>&nbsp;</td><td>MESTRE</td><td>alain</td><td class="oui">Oui</td><td class="commentaire">&nbsp;</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="pied">BILAN DES RÉPONSES<br><br>26 ADHÉRENTS<br>23 OUI – 3 NON</div>
+</div>
+
+<script>
+(function() {
+ const zone = document.getElementById('verification-profils-2027');
+ const champ = zone.querySelector('#recherche-adherent');
+ const lignes = zone.querySelectorAll('#table-adherents tbody tr');
+ const compteur = zone.querySelector('#nombre-resultats');
+ function normaliser(texte) {
+   return texte.toLocaleLowerCase('fr-FR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+ }
+ function rechercherAdherent() {
+   const recherche = normaliser(champ.value);
+   let totalVisible = 0;
+   lignes.forEach(function(ligne) {
+     const visible = normaliser(ligne.textContent).includes(recherche);
+     ligne.style.display = visible ? '' : 'none';
+     if (visible) totalVisible++;
+   });
+   compteur.textContent = totalVisible + (totalVisible > 1 ? ' adhérents affichés' : ' adhérent affiché');
+ }
+ champ.addEventListener('input', rechercherAdherent);
+ zone.querySelector('#effacer-recherche').addEventListener('click', function() {
+   champ.value = '';
+   rechercherAdherent();
+   champ.focus();
+ });
+})();
+</script>
+</body>
+</html>
